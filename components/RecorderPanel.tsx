@@ -98,14 +98,14 @@ const RecorderPanel: React.FC<RecorderPanelProps> = ({
                 <button
                   key={type}
                   onClick={() => setSettings({ ...settings, mimeType: type })}
-                  className={`flex items-center justify-between px-4 py-3 border text-left text-sm font-mono transition-all ${
+                  className={`flex items-center justify-between px-4 py-3 border text-left text-sm font-mono transition-all duration-300 ${
                     settings.mimeType === type 
-                      ? 'border-green-400 bg-green-900/30 text-white shadow-[0_0_10px_rgba(0,255,0,0.2)]' 
-                      : 'border-green-900/50 text-green-700 hover:border-green-600 hover:text-green-400'
+                      ? 'border-green-400 bg-green-900/40 text-white shadow-[0_0_15px_rgba(0,255,0,0.4)] scale-[1.02] ring-1 ring-green-400' 
+                      : 'border-green-900/50 text-green-700 hover:border-green-600 hover:text-green-400 hover:bg-green-900/10'
                   }`}
                 >
                   <span>{type.split(';')[0].replace('video/', '').toUpperCase()} <span className="text-xs opacity-50 lowercase">{type.split(';')[1] || 'default'}</span></span>
-                  {settings.mimeType === type && <Check className="w-4 h-4" />}
+                  {settings.mimeType === type && <Check className="w-5 h-5 text-green-400 drop-shadow-[0_0_5px_rgba(0,255,0,0.8)] animate-pulse" />}
                 </button>
               ))}
             </div>

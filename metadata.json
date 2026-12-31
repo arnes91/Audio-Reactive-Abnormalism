@@ -3,5 +3,8 @@
   "description": "Audio-reactive abnormalism generator featuring fractal vortex shaders, glitch aesthetics, and deep bass integration.",
   "requestFramePermissions": [
     "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
   ]
 }

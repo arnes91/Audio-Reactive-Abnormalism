@@ -1,14 +1,15 @@
 import React, { useEffect, useRef, useImperativeHandle, forwardRef } from 'react';
 import * as THREE from 'three';
 import { vertexShader, fragmentShader } from '../shaders';
-import { AudioData } from '../types';
+import { AudioData, ThemeType } from '../types';
 
 interface VisualizerProps {
   audioData: AudioData;
   isPlaying: boolean;
+  theme: ThemeType;
 }
 
-const Visualizer = forwardRef<HTMLCanvasElement, VisualizerProps>(({ audioData, isPlaying }, ref) => {
+const Visualizer = forwardRef<HTMLCanvasElement, VisualizerProps>(({ audioData, isPlaying, theme }, ref) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
@@ -55,6 +56,7 @@ const Visualizer = forwardRef<HTMLCanvasElement, VisualizerProps>(({ audioData, 
       uMid: { value: 0.0 },
       uHigh: { value: 0.0 },
       uVolume: { value: 0.0 },
+      uTheme: { value: 0 },
     };
 
     const material = new THREE.ShaderMaterial({
@@ -99,6 +101,7 @@ const Visualizer = forwardRef<HTMLCanvasElement, VisualizerProps>(({ audioData, 
       uniforms.uMid.value = audioData.mid / 255.0;
       uniforms.uHigh.value = audioData.high / 255.0;
       uniforms.uVolume.value = audioData.volume / 255.0;
+      uniforms.uTheme.value = theme;
 
       rendererRef.current.render(sceneRef.current, cameraRef.current);
       requestRef.current = requestAnimationFrame(animate);
@@ -109,7 +112,7 @@ const Visualizer = forwardRef<HTMLCanvasElement, VisualizerProps>(({ audioData, 
     return () => {
       if (requestRef.current) cancelAnimationFrame(requestRef.current);
     };
-  }, [audioData]);
+  }, [audioData, theme]);
 
   return (
     <div ref={containerRef} className="absolute inset-0 w-full h-full z-0">
